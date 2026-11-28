@@ -1,6 +1,12 @@
 'use client';
 
-import React, { createContext, useContext, useMemo, useState } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { PollarProvider, usePollar } from '@pollar/react';
 import { solanaWalletStandardAdapters } from '@pollar/solana-wallet-standard-adapter';
 import {
@@ -310,23 +316,34 @@ function FallbackWalletProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+const emptySubscribe = () => () => {};
+
+function useIsClient(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+}
+
 export function GrantSealWalletProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const isClient = useIsClient();
   const publishableKey =
     process.env.NEXT_PUBLIC_POLLAR_PUBLISHABLE_KEY?.trim() || '';
 
   const clientConfig = useMemo(
     () =>
-      publishableKey
+      isClient && publishableKey
         ? {
             apiKey: publishableKey,
             walletAdapters: solanaWalletStandardAdapters(),
           }
         : null,
-    [publishableKey]
+    [isClient, publishableKey]
   );
 
   if (!clientConfig) {
