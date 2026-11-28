@@ -39,8 +39,9 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     label: 'Triage Desk',
-    href: '/rounds/dev3pack-builder-tranche-01',
-    match: (p) => p.startsWith('/rounds/') && p !== '/rounds/new',
+    href: '/rounds',
+    match: (p) =>
+      p === '/rounds' || (p.startsWith('/rounds/') && p !== '/rounds/new'),
     icon: SealCheck,
   },
   {
