@@ -7,6 +7,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from 'react';
+import '@pollar/react/styles.css';
 import { PollarProvider, usePollar } from '@pollar/react';
 import { solanaWalletStandardAdapters } from '@pollar/solana-wallet-standard-adapter';
 import {
