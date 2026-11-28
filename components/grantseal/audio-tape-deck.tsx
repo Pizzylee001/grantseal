@@ -209,25 +209,45 @@ export function AudioTapeDeck({
         </button>
 
         <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-          <div
-            className="grid gap-1 items-center h-6"
-            style={{ gridTemplateColumns: `repeat(${segments}, minmax(0, 1fr))` }}
-            aria-hidden="true"
-          >
-            {Array.from({ length: segments }).map((_, idx) => {
-              const barHeight = 8 + ((idx * 7) % 14);
-              const isFilled = idx < filledSegments;
-              return (
-                <span
-                  key={idx}
-                  className="block rounded-[1px]"
-                  style={{
-                    height: `${barHeight}px`,
-                    backgroundColor: isFilled ? '#E24B68' : '#323A4E',
-                  }}
-                />
-              );
-            })}
+          <div className="relative flex items-center h-6">
+            <div
+              className="grid gap-1 items-center h-6 w-full pointer-events-none"
+              style={{ gridTemplateColumns: `repeat(${segments}, minmax(0, 1fr))` }}
+              aria-hidden="true"
+            >
+              {Array.from({ length: segments }).map((_, idx) => {
+                const barHeight = 8 + ((idx * 7) % 14);
+                const isFilled = idx < filledSegments;
+                return (
+                  <span
+                    key={idx}
+                    className="block rounded-[1px]"
+                    style={{
+                      height: `${barHeight}px`,
+                      backgroundColor: isFilled ? '#E24B68' : '#323A4E',
+                    }}
+                  />
+                );
+              })}
+            </div>
+            {activeBrief?.audio_url ? (
+              <input
+                type="range"
+                min={0}
+                max={Math.max(1, totalSec)}
+                step={0.1}
+                value={Math.min(currentTime, Math.max(1, totalSec))}
+                aria-label="Seek audio brief position"
+                onChange={(e) => {
+                  const next = Number(e.target.value);
+                  setCurrentTime(next);
+                  if (audioRef.current) {
+                    audioRef.current.currentTime = next;
+                  }
+                }}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+              />
+            ) : null}
           </div>
           <div className="flex items-center justify-between text-[11px] text-[#B8C0D0] tabular-data">
             <span>
