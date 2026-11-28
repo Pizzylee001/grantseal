@@ -446,7 +446,7 @@ export function BuilderPortal({
                       name="builder_wallet"
                       spellCheck={false}
                       autoComplete="off"
-                      value={builderWallet}
+                      value={effectiveWallet}
                       onChange={(e) => setBuilderWallet(e.target.value)}
                       placeholder="7EcDhSYG… (Solana base58 address)…"
                       className="bg-[var(--surface)] border-[var(--border-strong)] rounded-[4px] min-h-11 tabular-data text-[13px]"
