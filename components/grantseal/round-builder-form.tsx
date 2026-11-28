@@ -390,8 +390,8 @@ export function RoundBuilderForm() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                    <Field className="sm:col-span-2">
+                  <div className="flex flex-col gap-3">
+                    <Field>
                       <FieldLabel htmlFor={`title-${clause.uid}`}>Label</FieldLabel>
                       <Input
                         id={`title-${clause.uid}`}
@@ -403,58 +403,60 @@ export function RoundBuilderForm() {
                       />
                     </Field>
 
-                    <Field>
-                      <FieldLabel htmlFor={`target-${clause.uid}`}>Source URL</FieldLabel>
-                      <Select
-                        value={clause.target}
-                        onValueChange={(v) =>
-                          updateClause(clause.uid, { target: v as ClauseTarget })
-                        }
-                      >
-                        <SelectTrigger
-                          id={`target-${clause.uid}`}
-                          className="bg-[var(--surface)] border-[var(--border-strong)] rounded-[4px] min-h-10 text-[13px]"
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <Field>
+                        <FieldLabel htmlFor={`target-${clause.uid}`}>Source URL</FieldLabel>
+                        <Select
+                          value={clause.target}
+                          onValueChange={(v) =>
+                            updateClause(clause.uid, { target: v as ClauseTarget })
+                          }
                         >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            <SelectItem value="demo_url">Live Demo URL</SelectItem>
-                            <SelectItem value="repo_url">GitHub Repo URL</SelectItem>
-                            <SelectItem value="either">Demo or Repo</SelectItem>
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </Field>
+                          <SelectTrigger
+                            id={`target-${clause.uid}`}
+                            className="bg-[var(--surface)] border-[var(--border-strong)] rounded-[4px] min-h-10 text-[13px]"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              <SelectItem value="demo_url">Live Demo URL</SelectItem>
+                              <SelectItem value="repo_url">GitHub Repo URL</SelectItem>
+                              <SelectItem value="either">Demo or Repo</SelectItem>
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </Field>
 
-                    <Field>
-                      <FieldLabel htmlFor={`rule-${clause.uid}`}>Verification Rule</FieldLabel>
-                      <Select
-                        value={clause.rule_type}
-                        onValueChange={(v) =>
-                          updateClause(clause.uid, {
-                            rule_type: v as ClauseRuleType,
-                          })
-                        }
-                      >
-                        <SelectTrigger
-                          id={`rule-${clause.uid}`}
-                          className="bg-[var(--surface)] border-[var(--border-strong)] rounded-[4px] min-h-10 text-[13px]"
+                      <Field>
+                        <FieldLabel htmlFor={`rule-${clause.uid}`}>Verification Rule</FieldLabel>
+                        <Select
+                          value={clause.rule_type}
+                          onValueChange={(v) =>
+                            updateClause(clause.uid, {
+                              rule_type: v as ClauseRuleType,
+                            })
+                          }
                         >
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectGroup>
-                            <SelectItem value="http_live">HTTP 200 Live</SelectItem>
-                            <SelectItem value="solana_reference">Solana Reference</SelectItem>
-                            <SelectItem value="has_license">Open-Source License</SelectItem>
-                            <SelectItem value="contains_any">Contains Any Term</SelectItem>
-                            <SelectItem value="contains_all">Contains All Terms</SelectItem>
-                            <SelectItem value="min_words">Minimum Word Count</SelectItem>
-                          </SelectGroup>
-                        </SelectContent>
-                      </Select>
-                    </Field>
+                          <SelectTrigger
+                            id={`rule-${clause.uid}`}
+                            className="bg-[var(--surface)] border-[var(--border-strong)] rounded-[4px] min-h-10 text-[13px]"
+                          >
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectGroup>
+                              <SelectItem value="http_live">HTTP 200 Live</SelectItem>
+                              <SelectItem value="solana_reference">Solana Reference</SelectItem>
+                              <SelectItem value="has_license">Open-Source License</SelectItem>
+                              <SelectItem value="contains_any">Contains Any Term</SelectItem>
+                              <SelectItem value="contains_all">Contains All Terms</SelectItem>
+                              <SelectItem value="min_words">Minimum Word Count</SelectItem>
+                            </SelectGroup>
+                          </SelectContent>
+                        </Select>
+                      </Field>
+                    </div>
                   </div>
 
                   {clause.rule_type === 'contains_any' ||
