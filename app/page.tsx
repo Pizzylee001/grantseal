@@ -195,6 +195,23 @@ async function OverviewContent() {
           </div>
 
           <div className="flex flex-col gap-3">
+            {rounds.length === 0 ? (
+              <div className="chrome-plate p-6 flex flex-col items-start gap-3">
+                <h3 className="text-[18px] font-bold text-[var(--ink-primary)]">
+                  No grant rounds published yet
+                </h3>
+                <p className="text-[14px] text-[var(--ink-secondary)] max-w-[54ch]">
+                  Your Supabase Postgres database is live and ready. Launch your first Solana Devnet grant round with verifiable rubric clauses to open the Triage Desk and Builder Portal.
+                </p>
+                <Link
+                  href="/rounds/new"
+                  className="stamp-btn min-h-11 px-4 text-[14px] font-semibold inline-flex items-center gap-2"
+                >
+                  <FolderPlus size={17} aria-hidden={true} />
+                  <span>Launch First Grant Round</span>
+                </Link>
+              </div>
+            ) : null}
             {rounds.map((round) => {
               const subs = round.submissions ?? [];
               const remaining = Math.max(
