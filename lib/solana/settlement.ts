@@ -142,6 +142,8 @@ export async function executeServerAttestedDisbursement(params: {
 export async function verifyDevnetTransactionSignature(params: {
   signature: string;
   expectedSha256: string;
+  maxAttempts?: number;
+  retryDelayMs?: number;
 }): Promise<{
   checked: boolean;
   confirmedOnChain: boolean;
@@ -150,12 +152,23 @@ export async function verifyDevnetTransactionSignature(params: {
   blockTime: number | null;
   note: string;
 }> {
+  const attempts = Math.max(1, params.maxAttempts ?? 6);
+  const delayMs = Math.max(100, params.retryDelayMs ?? 1200);
+
   try {
     const connection = new Connection(getSolanaRpcUrl(), 'confirmed');
-    const tx = await connection.getParsedTransaction(params.signature, {
-      commitment: 'confirmed',
-      maxSupportedTransactionVersion: 0,
-    });
+    let tx = null;
+    for (let i = 0; i < attempts; i++) {
+      tx = await connection.getParsedTransaction(params.signature, {
+        commitment: 'confirmed',
+        maxSupportedTransactionVersion: 0,
+      });
+      if (tx) break;
+      if (i < attempts - 1) {
+        await new Promise((resolve) => setTimeout(resolve, delayMs));
+      }
+    }
+
     if (!tx) {
       return {
         checked: true,
@@ -163,7 +176,7 @@ export async function verifyDevnetTransactionSignature(params: {
         memoMatchesHash: false,
         slot: null,
         blockTime: null,
-        note: 'Transaction signature not found on the configured Solana cluster.',
+        note: 'Transaction signature not found on the configured Solana cluster after confirmation polling.',
       };
     }
 
