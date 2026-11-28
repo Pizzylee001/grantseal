@@ -2,6 +2,8 @@
 
 **Live-web-audited grant and hackathon disbursement desk on Solana.**
 
+**Live Deployment:** https://grantseal-alpha.vercel.app
+
 GrantSeal turns micro-grant judging and milestone payouts into one verifiable workflow. Organizers define machine-verifiable rubric clauses and a Solana Devnet tranche budget. Builders onboard with a Solana payout wallet via Pollar (email or social login) or Phantom and submit a live demo URL plus a public GitHub repository. Firecrawl scrapes both pages and grades every clause with quoted evidence. ElevenLabs synthesizes a 20-second English or Spanish reviewer brief grounded strictly in those verdicts. When a clause fails, the reviewer requests a fix; the builder updates their deployment and triggers a v2 re-crawl that stores a side-by-side revision diff in Supabase. Once all required clauses pass, the organizer seals the submission and disburses Devnet SOL with an atomic SPL Memo carrying the canonical SHA-256 evidence digest, producing a public cryptographic receipt anyone can verify against Solana RPC.
 
 ![GrantSeal Overview Desk showing the 4-stage pipeline, active rounds, live audited specimen, and environment readiness](docs/screenshots/overview-desktop.png)
