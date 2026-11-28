@@ -28,9 +28,25 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://grantseal-alpha.vercel.app'
+  ),
   title: 'GrantSeal | Live-Audited Solana Grant Disbursement Desk',
   description:
     'Crawl live builder demos with Firecrawl, hear multilingual reviewer briefs with ElevenLabs, track v1 to v2 revision diffs in Supabase, and seal attested Solana Devnet tranche payouts.',
+  openGraph: {
+    title: 'GrantSeal | Live-Audited Solana Grant Disbursement Desk',
+    description:
+      'Live Firecrawl rubric audits, ElevenLabs EN/ES reviewer briefs, Supabase v1 to v2 revision diffs, Pollar wallets, and SHA-256 attested Solana Devnet payouts.',
+    type: 'website',
+    siteName: 'GrantSeal',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'GrantSeal | Live-Audited Solana Grant Disbursement Desk',
+    description:
+      'Audit the live demo. Seal the Solana payout with Firecrawl, ElevenLabs, Pollar, and Supabase.',
+  },
 };
 
 export const viewport: Viewport = {
