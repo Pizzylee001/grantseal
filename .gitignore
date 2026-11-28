@@ -30,8 +30,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files (keep all real secrets ignored, allow template)
 .env*
+!.env.example
+
+# local dev fallback store & rust build artifacts
+.grantseal-local-store.json
+programs/grantseal/target/
 
 # vercel
 .vercel
